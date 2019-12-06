@@ -35,16 +35,16 @@ Associated Work/Background:
    * Call “bind”, this will assigns the address specified in “sockaddr” structure along with socket file descriptor 
    * Call “listen” , this will marks the socket referred to by sockfd  as a passive socket, that is, as a socket that will be used to accept incoming connection
 * Call “execute” function to call “accept”, this will extract the first connection request on the queue of pending connections for the listening socket, sockfd, creates a new connected socket, and returns a new file descriptor referring to that socket
-* If the connection with client (app2C) is successful, we spawn 2 threads, namely: 
+* If the connection with client (app1C) is successful, we spawn 2 threads, namely: 
    * Receiver thread (recieve(void *arg)) : 
      * Use of “read” Linux socket API.
-     * responsible for receiving information that is coming from Server “app2S”.
+     * responsible for receiving information that is coming from Client “app1C”.
      * Displaying received information on the console.
    * Dispatcher thread (dispatcher(void *arg)):
      * Use of “send” Linux socket API
-      * Responsible for delivering information to “app2S”
+      * Responsible for delivering information to “app1C”
 * Function like “appGoesOffline” ,”sendThreadExit” , “receiveThreadExit” are the function responsible for closing Linux sockets during the event of:
-   * termination of connection from app2S / interrupt signals from operating system.
+   * termination of connection from app1C / interrupt signals from operating system.
 
 ## Limitation:
 * Applications are designed to handle – 1024 Byte of data
